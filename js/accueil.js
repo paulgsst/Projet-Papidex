@@ -61,7 +61,6 @@ function afficherCartes(liste)
 )
 }
 
-afficherCartes(pokedex);
 
 function rechercherParNom(nom){
     var tab = []
@@ -75,6 +74,18 @@ function rechercherParNom(nom){
 
 const champ = document.getElementById("recherche");
 champ.addEventListener("input", () => {
-    console.log("tet");
-const liste = rechercherParNom(champ.value);
-afficherCartes(liste);})
+    const liste = rechercherParNom(champ.value);
+    afficherCartes(liste);
+})
+
+fetch('api/index.php')
+.then(reponse => {
+        if(!reponse.ok){
+            throw new Error('HTTP '+ reponse.status);
+        }
+        return reponse.json();
+    })
+.then(reponse => {
+    afficherCartes(reponse);
+})
+.catch(error => console.error(error));

@@ -19,25 +19,23 @@ if (isset($_GET['id'])) {
 
 try {
  require __DIR__ . '/connexion.php';
- $requete = "SELECT * FROM pokemon";
+ if($methode==="GET"){
+    if($id===null){
+        $requete = $pdo->query("SELECT * FROM pokedex ORDER BY numero");
+        repondre($requete->fetchAll());
+    }
+    $requete = $pdo->prepare('SELECT * FROM pokedex WHERE numero =?');
+    $requete->execute([$id]);
+    $pokemon = $requete->fetch();
+    if($pokemon === false){
+        repondre(['erreur' => "Numéro de pokémon introuvable"], 404);
+    }
+    repondre($pokemon);
+ }
 } catch (PDOException $e) {
  error_log($e->getMessage());
- repondre(['erreur' => 'Erreur serveur'], 500);
+ repondre(['erreur' => $e], 500);
 }
 
-
-if ($methode === 'GET') {
- if ($id === null) {
- repondre($pokemons);
- }
- foreach ($pokemons as $pokemon) {
-    if ($pokemon['numéro'] === $id){
-        repondre($pokemon);
-    }
- }
- repondre(['erreur' => 'Pokémon introuvable'], 404);
-}
 header('Allow: GET');
 repondre(['erreur' => 'Méthode non autorisée'], 405);
-
-?>

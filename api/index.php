@@ -7,6 +7,51 @@ function repondre($donnees, $status=200){
     exit;
 }
 
+function lirePokemon() {
+    $data = json_decode(file_get_contents('php://input'), true);
+    if (json_last_error() !== JSON_ERROR_NONE || !is_array($data)) {
+        repondre(['erreur' => 'JSON invalide'], 400);
+    }
+    $champs = ['numero', 'nom', 'type1', 'type2', 'image', 'taille',
+    'poids', 'pv', 'attaque', 'defense'];
+    foreach ($champs as $champ) {
+        if (!isset($data[$champ])) {
+            repondre(['erreur' => 'Champ manquant : ' . $champ], 400);
+        }
+    }
+    if (!is_int($data['numero']) || $data['numero'] < 0) {
+        repondre(['erreur' => 'Numéro invalide'], 400);
+    }
+    if (!is_int($data['pv']) || $data['pv'] <= 0) {
+        repondre(['erreur' => 'PV invalide'], 400);
+    }
+    if (!is_int($data['attaque']) || $data['attaque'] <= 0) {
+        repondre(['erreur' => 'Attaque invalide'], 400);
+    }
+    if (!is_int($data['defense']) || $data['defense'] <= 0) {
+        repondre(['erreur' => 'Défense invalide'], 400);
+    }
+    if (!is_string($data['nom']) || trim($data['nom']) === '' || mb_strlen($data['nom'])>100) {
+        repondre(['erreur' => 'Nom invalide'], 400);
+    }
+    if (!is_string($data['type1']) || trim($data['type1']) === '' || mb_strlen($data['type1'])>50) {
+        repondre(['erreur' => 'Type1 invalide'], 400);
+    }   
+    if (!is_string($data['type2']) || trim($data['type2']) === '' || mb_strlen($data['type2'])>50) {
+        repondre(['erreur' => 'Type2 invalide'], 400);
+    }
+    if (!is_string($data['image']) || trim($data['image']) === '' || mb_strlen($data['image'])>255 || !($data['image'].include('images/'))) {
+        repondre(['erreur' => 'Image invalide'], 400);
+    }
+    if (!is_int($data['taille']) || !is_float($data['taille'])){
+        repondre(['erreur' => 'Taille invalide'], 400);
+    }
+    if (!is_int($data['poids']) || !is_float($data['poids'])){
+        repondre(['erreur' => 'Poids invalide'], 400);
+    }
+    return $data;
+}
+
 $methode = $_SERVER['REQUEST_METHOD'];
 $id = null;
 if (isset($_GET['id'])) {

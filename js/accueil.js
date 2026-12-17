@@ -1,7 +1,6 @@
-import { pokedex } from "./pokedex.js";
-
 function afficherCartes(liste)
 {
+
     const grille = document.getElementById("grille");
     grille.replaceChildren();
     liste.forEach((pokemon)=>
@@ -21,7 +20,7 @@ function afficherCartes(liste)
         const divNom = document.createElement("div");
         divNom.className = "nom";
         const num = document.createElement("h3");
-        num.textContent = pokemon.numéro;
+        num.textContent = pokemon.numero;
         num.id = "n";
         const nom = document.createElement("h2");
         nom.textContent = pokemon.nom;
@@ -45,7 +44,7 @@ function afficherCartes(liste)
         divDetail.className="details";
         const lienDetail = document.createElement("a");
         lienDetail.id="details";
-        lienDetail.href="details.html?id="+pokemon.numéro;
+        lienDetail.href="details.html?id="+pokemon.numero;
         const strongDetail = document.createElement("strong");
         strongDetail.textContent = "Voir les détails >";
         lienDetail.appendChild(strongDetail);
@@ -61,22 +60,13 @@ function afficherCartes(liste)
 )
 }
 
-
-function rechercherParNom(nom){
-    var tab = []
-    for (var i = 0;i<pokedex.length; i++){
-        if(pokedex[i].nom.toLowerCase().includes(nom?.trim().toLowerCase())){
-            tab.push(pokedex[i]);
-        }
-    }
-    return tab;
-}
-
 const champ = document.getElementById("recherche");
 champ.addEventListener("input", () => {
     const liste = rechercherParNom(champ.value);
     afficherCartes(liste);
 })
+
+var pokemons = null;
 
 fetch('api/index.php')
 .then(reponse => {
@@ -87,5 +77,20 @@ fetch('api/index.php')
     })
 .then(reponse => {
     afficherCartes(reponse);
+    pokemons = reponse;
+     console.log(pokemons);
+
 })
 .catch(error => console.error(error));
+    
+
+function rechercherParNom(nom){
+    var tab = [];
+    console.log(pokemons);
+    for (var i = 0;i<pokemons.length; i++){
+        if(pokemons[i].nom.toLowerCase().includes(nom?.trim().toLowerCase())){
+            tab.push(pokemons[i]);
+        }
+    }
+    return tab;
+}

@@ -1,9 +1,31 @@
-import {rechercherParNumero  } from "./pokedex.js";
-
 const params = new URLSearchParams(window.location.search);
 const numero = Number(params.get("id"));
-const pokemon = rechercherParNumero(numero);
-console.log(pokemon)
+
+fetch("api/index.php?id=" + numero)
+    .then(response => {
+        if (response.status === 404) throw new Error("Pokémon introuvable");
+        if (!response.ok) throw new Error("Erreur HTTP");
+        return response.json();
+    })
+    .then(pokemon => {
+        console.log('Fetch réussi');
+        afficherCarte(pokemon);
+        document.getElementById("n").textContent= pokemon?.numero;
+        document.getElementById("nomx").textContent = pokemon?.nom;
+        document.getElementById("type1").textContent = pokemon?.type1;
+        if(pokemon?.type2 != null){
+            document.getElementById("type2").textContent = pokemon?.type2;
+        }
+        document.getElementById("image").src = pokemon?.image;
+        document.getElementById("pv").textContent = pokemon?.pv;
+        document.getElementById("atq").textContent = pokemon?.attaque;
+        document.getElementById("def").textContent = pokemon?.defense;
+        document.getElementById("poids").textContent = pokemon?.poids + " kg";
+        document.getElementById("taille").textContent = pokemon?.taille + " m";
+    })
+    .catch(erreur => {
+        document.getElementById("grille").textContent = erreur.message;
+    });
 
 function afficherCarte(pokemon)
 {
@@ -14,6 +36,7 @@ function afficherCarte(pokemon)
         carte.setAttribute("class","casex");
         const divImage = document.createElement("div");
         const image = document.createElement("img");
+        console.log(pokemon);
         image.src = pokemon?.image;
         image.alt = pokemon?.nom;
         image.className = "img-pokemonx";
@@ -110,24 +133,4 @@ function afficherCarte(pokemon)
         grille.appendChild(divNom);
     }
     
-}
-
-afficherCarte(pokemon);
-
-if (pokemon != undefined) {
-    document.getElementById("n").textContent= pokemon?.numéro;
- document.getElementById("nomx").textContent = pokemon?.nom;
- document.getElementById("type1").textContent = pokemon?.type1;
- if(pokemon?.type2 != null){
-    document.getElementById("type2").textContent = pokemon?.type2;
- }
- document.getElementById("image").src = pokemon?.image;
- document.getElementById("pv").textContent = pokemon?.pv;
- document.getElementById("atq").textContent = pokemon?.attaque;
- document.getElementById("def").textContent = pokemon?.defense;
- document.getElementById("poids").textContent = pokemon?.poids + " kg";
- document.getElementById("taille").textContent = pokemon?.taille + " m";
-
-} else {
- document.getElementById("nom").textContent = "Pokémon introuvable";
 }

@@ -12,7 +12,7 @@ function lirePokemon() {
     if (json_last_error() !== JSON_ERROR_NONE || !is_array($data)) {
         repondre(['erreur' => 'JSON invalide'], 400);
     }
-    $champs = ['numero', 'nom', 'type1', 'type2', 'image', 'taille',
+    $champs = ['numero', 'nom', 'type1', 'image', 'taille',
     'poids', 'pv', 'attaque', 'defense'];
     foreach ($champs as $champ) {
         if (!isset($data[$champ])) {
@@ -37,16 +37,16 @@ function lirePokemon() {
     if (!is_string($data['type1']) || trim($data['type1']) === '' || mb_strlen($data['type1'])>50) {
         repondre(['erreur' => 'Type1 invalide'], 400);
     }   
-    if (!is_string($data['type2']) || trim($data['type2']) === '' || mb_strlen($data['type2'])>50) {
+    if (!is_null($data['type2']) && (!is_string($data['type2']) || trim($data['type2']) === '' || mb_strlen($data['type2'])>50)) {
         repondre(['erreur' => 'Type2 invalide'], 400);
     }
     if (!is_string($data['image']) || trim($data['image']) === '' || mb_strlen($data['image'])>255 || !($data['image'].include('images/'))) {
         repondre(['erreur' => 'Image invalide'], 400);
     }
-    if (!is_int($data['taille']) || !is_float($data['taille'])){
+    if (!is_int($data['taille']) && !is_float($data['taille'])){
         repondre(['erreur' => 'Taille invalide'], 400);
     }
-    if (!is_int($data['poids']) || !is_float($data['poids'])){
+    if (!is_int($data['poids']) & !is_float($data['poids'])){
         repondre(['erreur' => 'Poids invalide'], 400);
     }
     return $data;
@@ -77,6 +77,63 @@ try {
     }
     repondre($pokemon);
  }
+ if ($methode === 'POST') {
+ if ($id !== null) {
+ repondre(['erreur' => 'POST sans id'], 400);
+ }
+ $data = lirePokemon();
+ $sql = 'INSERT INTO pokedex
+ (numero, nom, type1, type2 , image, taille, poids, pv, attaque, defense)
+ VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+ $stmt = $pdo->prepare($sql);
+ // Compléter les paramètres dans l’ordre exact des colonnes.
+ $stmt->execute([
+ $data['numero'], $data['nom'], $data['type1'], 
+ $data['type2'], $data['image'], $data['taille'], 
+ $data['poids'], $data['pv'], $data['attaque'], $data['defense']
+ ]);
+ repondre($data, 201);
+}
+
+if ($methode === 'PUT') {
+ // À compléter : contrôles de l’URL, du JSON et de l’existence.
+if ($id === null) 
+    {
+    repondre(['erreur' => 'PUT sans id'], 400);
+    }
+ $data=lirePokemon();
+ if ($data['numero'] !== $id) 
+    {
+    repondre(400);
+    }
+if($id===null){
+        $requete = $pdo->query("SELECT * FROM pokedex ORDER BY numero");
+        repondre($requete->fetchAll());
+    }
+
+ $sql = 'UPDATE pokedex SET nom = ?, type1 = ?, type2 = ?, image = ?,
+ taille = ?, poids = ?, pv = ?, attaque = ?, defense = ?
+ WHERE numero = ?';
+ $stmt = $pdo->prepare($sql);
+ $stmt->execute([
+ $data['nom'], $data['type1'], $data['type2'], $data['image'], $data['taille'], $data['poids'], $data['pv'], $data['attaque'], $data['defense'], $data['numero'] 
+ // Compléter : taille, poids, pv, attaque, defense, puis $id.
+ ]);
+ repondre($data, 200);
+}
+
+if ($methode === 'DELETE') {
+ if ($id === null) {
+ repondre(['erreur' => 'Numéro obligatoire'], 400);
+ }
+ $stmt = $pdo->prepare('DELETE FROM pokemon WHERE numero = ?');
+ $stmt->execute([$id]);
+ // À compléter : si rowCount() vaut 0, renvoyer 404.
+ repondre(['message' => 'Pokémon supprimé'], 200);
+}
+
+
+
 } catch (PDOException $e) {
  error_log($e->getMessage());
  repondre(['erreur' => $e], 500);

@@ -63,6 +63,9 @@ if (isset($_GET['id'])) {
 }
 
 try {
+    if(!header('Allow: GET, POST, PUT, DELETE')){;
+    repondre(['erreur' => 'Méthode non autorisée'], 405);
+    }
  require __DIR__ . '/connexion.php';
  if($methode==="GET"){
     if($id===null){
@@ -126,11 +129,15 @@ if ($methode === 'DELETE') {
  if ($id === null) {
  repondre(['erreur' => 'Numéro obligatoire'], 400);
  }
- $stmt = $pdo->prepare('DELETE FROM pokemon WHERE numero = ?');
+ $stmt = $pdo->prepare('DELETE FROM pokedex WHERE numero = ?');
  $stmt->execute([$id]);
  // À compléter : si rowCount() vaut 0, renvoyer 404.
+ if($stmt->rowCount() === 0){
+    repondre(['erreur' => 'Aucun ID correspondant dans la base de données'], 404);
+ }
  repondre(['message' => 'Pokémon supprimé'], 200);
 }
+
 
 
 
@@ -139,5 +146,3 @@ if ($methode === 'DELETE') {
  repondre(['erreur' => $e], 500);
 }
 
-header('Allow: GET');
-repondre(['erreur' => 'Méthode non autorisée'], 405);

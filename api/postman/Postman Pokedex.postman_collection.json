@@ -1,0 +1,367 @@
+{
+  "info": {
+    "_postman_id": "b1f37709-1483-41bb-90c8-c220b1485570",
+    "name": "Postman Pokedex",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53039725",
+    "_collection_link": "https://go.postman.co/collection/53039725-b1f37709-1483-41bb-90c8-c220b1485570?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET - collection",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - id existant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=382",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "382"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - id inconnu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=3820",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "3820"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - id invalide",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "a"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - ajout valide",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55,\r\n    \"defense\": 50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - doublon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55,\r\n    \"defense\": 50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - champ invalide",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55,\r\n    \"defense\": \"i\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - champ manquant",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - modification valide",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55,\r\n    \"defense\": 51\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=133",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "133"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - id inexistant",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"numero\": 133,\r\n    \"nom\": \"Évoli\",\r\n    \"type1\": \"Normal\",\r\n    \"image\": \"images/evoli.png\",\r\n    \"taille\": 0.3,\r\n    \"poids\": 6.5,\r\n    \"pv\": 60,\r\n    \"attaque\": 55,\r\n    \"defense\": 51\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=133",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "133"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - id existant",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=133",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "133"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - id inexistant",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php?id=10000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "10000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH (non géré)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Projet-Pokedex/api/index.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Projet-Pokedex",
+            "api",
+            "index.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

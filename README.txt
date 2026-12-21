@@ -31,4 +31,4 @@ changer le port via le bouton "Config" du module.
 --------------------
 Dans le navigateur, avec Apache démarré :
 
-  http://localhost/Projet-Papidex/
+  http://localhost/Projet-Pokedex/

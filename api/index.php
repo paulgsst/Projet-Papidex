@@ -62,10 +62,9 @@ if (isset($_GET['id'])) {
  }
 }
 
+header('Allow: GET, POST, PUT, DELETE');
+
 try {
-    if(!header('Allow: GET, POST, PUT, DELETE')){;
-    repondre(['erreur' => 'Méthode non autorisée'], 405);
-    }
  require __DIR__ . '/connexion.php';
  if($methode==="GET"){
     if($id===null){
@@ -89,7 +88,6 @@ try {
  (numero, nom, type1, type2 , image, taille, poids, pv, attaque, defense)
  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
  $stmt = $pdo->prepare($sql);
- // Compléter les paramètres dans l’ordre exact des colonnes.
  $stmt->execute([
  $data['numero'], $data['nom'], $data['type1'], 
  $data['type2'], $data['image'], $data['taille'], 
@@ -99,7 +97,6 @@ try {
 }
 
 if ($methode === 'PUT') {
- // À compléter : contrôles de l’URL, du JSON et de l’existence.
 if ($id === null) 
     {
     repondre(['erreur' => 'PUT sans id'], 400);
@@ -120,7 +117,6 @@ if($id===null){
  $stmt = $pdo->prepare($sql);
  $stmt->execute([
  $data['nom'], $data['type1'], $data['type2'], $data['image'], $data['taille'], $data['poids'], $data['pv'], $data['attaque'], $data['defense'], $data['numero'] 
- // Compléter : taille, poids, pv, attaque, defense, puis $id.
  ]);
  repondre($data, 200);
 }
@@ -131,18 +127,15 @@ if ($methode === 'DELETE') {
  }
  $stmt = $pdo->prepare('DELETE FROM pokedex WHERE numero = ?');
  $stmt->execute([$id]);
- // À compléter : si rowCount() vaut 0, renvoyer 404.
  if($stmt->rowCount() === 0){
     repondre(['erreur' => 'Aucun ID correspondant dans la base de données'], 404);
  }
  repondre(['message' => 'Pokémon supprimé'], 200);
 }
 
-
-
+repondre(['erreur' => 'Méthode non autorisée'], 405);
 
 } catch (PDOException $e) {
  error_log($e->getMessage());
  repondre(['erreur' => $e], 500);
 }
-

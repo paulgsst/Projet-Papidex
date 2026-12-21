@@ -4,6 +4,7 @@ const numero = Number(params.get("id"));
 fetch("api/index.php?id=" + numero)
     .then(response => {
         if (response.status === 404) throw new Error("Pokémon introuvable");
+        if (response.status === 400) throw new Error("Numéro invalide");
         if (!response.ok) throw new Error("Erreur HTTP");
         return response.json();
     })
